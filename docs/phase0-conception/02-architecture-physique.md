@@ -1,6 +1,6 @@
 # Phase 0 - Architecture physique
 
-![Architecture physique](schemas/architecture-physique.png)
+![Architecture physique](docs/phase0-conception/schemas/architecture-logique.drawio.png)
 
 ## Machines
 

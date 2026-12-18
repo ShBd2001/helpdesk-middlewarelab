@@ -1,0 +1,20 @@
+# Secrets : ne jamais les versionner
+*.env
+*.secret
+.pgpass
+helpdesk.env
+
+# Artefacts et sauvegardes (trop gros, et pas du code)
+*.war
+*.jar
+*.dump
+*.sql.gz
+*.tar.gz
+backups/
+
+# Fichiers temporaires
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db

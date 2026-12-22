@@ -1,0 +1,20 @@
+# srv1 : /etc/systemd/system/tomcat.service
+[Unit]
+Description=Apache Tomcat 10.1
+After=network.target
+
+[Service]
+Type=simple
+User=tomcat
+Group=tomcat
+Environment=JAVA_HOME=/usr/lib/jvm/jre-21-openjdk
+EnvironmentFile=/etc/tomcat/helpdesk.env
+Environment=CATALINA_HOME=/opt/tomcat/current
+Environment=CATALINA_BASE=/opt/tomcat/current
+ExecStart=/opt/tomcat/current/bin/catalina.sh run
+ExecStop=/opt/tomcat/current/bin/shutdown.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

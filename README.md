@@ -10,30 +10,32 @@ migrer vers un socle WildFly / MySQL.
 
 ```
 docs/
-  phase0-conception/     dossier de conception (à valider avant toute installation)
-    01-hypotheses.md
-    02-architecture-physique.md
-    03-matrice-des-flux.md
-    04-architecture-logique.md
-    schemas/             schémas draw.io (.drawio + export .png)
+  phase0-conception/     dossier de conception (validé avant l'installation)
+    01 à 07 (.md)        hypothèses, architectures, flux, données, socle B, comptes et droits
+    schemas/             schémas draw.io
+  phase2-installation/   déroulement de l'installation, tests et problèmes rencontrés
+scripts/
+  phase2/                scripts d'installation, un par étape (00 à 05)
+configuration/
+  tomcat/                service systemd, ressource JNDI, modèle du fichier secret
+  ssh/                   durcissement SSH (srv1/srv2 et srv3)
+preuves/
+  phase2/                captures d'écran des tests
 ```
 
-Les dossiers suivants seront ajoutés au fur et à mesure des phases :
-
-- `config/` : fichiers de configuration Tomcat et PostgreSQL (sans mot de passe)
-- `scripts/` : scripts Bash (déploiement, sauvegarde, restauration, rollback)
-- `docs/tests/` : preuves de tests et problèmes rencontrés
+Aucun mot de passe n'est versionné : le secret de la base est uniquement dans
+`/etc/tomcat/helpdesk.env` sur srv1 (voir `.gitignore`).
 
 ## Avancement
 
 | Phase | Contenu | Statut |
 |---|---|---|
-| 0 | Conception : architectures physique et logique, matrice des flux | En cours de validation |
+| 0 | Conception : architectures, matrice des flux, comptes et droits | Fait |
 | 1 | Analyse du zip et des WAR V1 / V2 | Fait (voir hypothèses) |
-| 2 | Installation socle A Tomcat / PostgreSQL | À faire |
-| 3 | Mise à jour V1 -> V2 et rollback | À faire |
-| 4 | Sauvegarde, restauration | À faire |
-| 5 | Migration vers WildFly / MySQL | À faire |
+| 2 | Installation du socle A Tomcat / PostgreSQL | Fait (22/12/2026) |
+| 3 | Mise à jour V1 -> V2 et retour arrière | Prochaine étape |
+| 4 | Sauvegarde et restauration | Prévu |
+| 5 | Migration vers WildFly / MySQL | Après validation du socle A |
 
 ## Règles
 

@@ -14,13 +14,15 @@ docs/
     01 à 07 (.md)        hypothèses, architectures, flux, données, socle B, comptes et droits
     schemas/             schémas draw.io
   phase2-installation/   déroulement de l'installation, tests et problèmes rencontrés
+  phase3-mise-a-jour/    passage en V2 et retour arrière
 scripts/
   phase2/                scripts d'installation, un par étape (00 à 05)
+  phase3/                sauvegarde de la base et migration V2
 configuration/
   tomcat/                service systemd, ressource JNDI, modèle du fichier secret
   ssh/                   durcissement SSH (srv1/srv2 et srv3)
 preuves/
-  phase2/                captures d'écran des tests
+  phase2/, phase3/       captures d'écran des tests
 ```
 
 Aucun mot de passe n'est versionné : le secret de la base est uniquement dans

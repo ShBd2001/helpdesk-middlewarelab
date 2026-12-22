@@ -11,7 +11,7 @@ regarde ce qui existe déjà avant de modifier quelque chose.
 | `phase2/01-socle-commun.sh` | srv1, srv2, srv3 | nom d'hôte, /etc/hosts, mises à jour, heure ; compte hdbackup sur srv3 |
 | `phase2/02-postgresql.sh` | srv2 | PostgreSQL 16, écoute, pg_hba, rôle helpdesk_app, base helpdesk, schéma V1, pare-feu |
 | `phase2/03-tomcat.sh` | srv1 | Tomcat sur Java 21, fichier secret, pilote pgJDBC, ressource JNDI jdbc/HelpDeskDS |
-| `phase2/04-deploiement.sh` | srv1 | contrôle l'empreinte d'un WAR, l'archive puis le déploie (sert aussi pour la V2) |
+| `phase2/04-deploiement.sh` | srv1 | contrôle l'empreinte d'un WAR, l'archive puis le déploie (V1, V2 et retour arrière) |
 | `phase2/05-securite.sh` | srv1, srv2, srv3 | pare-feu selon la matrice des flux, SSH sans root, manager Tomcat en local |
 
 Exemples :
@@ -28,4 +28,13 @@ sudo ./scripts/phase2/05-securite.sh srv1
 Pour `05-securite.sh`, je garde toujours une session SSH ouverte et je teste une nouvelle
 connexion avant de la fermer.
 
-Les captures des résultats sont dans `preuves/phase2/`.
+## Phase 3 - mise à jour V1 -> V2 et retour arrière
+
+| Script | VM | Rôle |
+|---|---|---|
+| `phase3/01-sauvegarde-base.sh` | srv2 | sauvegarde la base avec `pg_dump -Fc` et vérifie qu'elle est lisible |
+| `phase3/02-migration-v2.sh` | srv2 | applique les scripts SQL de la V2, chacun dans une seule transaction |
+
+Le déploiement du WAR V2 et le retour en V1 se font avec `phase2/04-deploiement.sh`.
+
+Les captures des résultats sont dans `preuves/`.

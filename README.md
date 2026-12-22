@@ -26,16 +26,16 @@ preuves/
 Aucun mot de passe n'est versionné : le secret de la base est uniquement dans
 `/etc/tomcat/helpdesk.env` sur srv1 (voir `.gitignore`).
 
-## Avancement
+## Étapes du projet
 
-| Phase | Contenu | Statut |
-|---|---|---|
-| 0 | Conception : architectures, matrice des flux, comptes et droits | Fait |
-| 1 | Analyse du zip et des WAR V1 / V2 | Fait (voir hypothèses) |
-| 2 | Installation du socle A Tomcat / PostgreSQL | Fait (22/12/2026) |
-| 3 | Mise à jour V1 -> V2 et retour arrière | Prochaine étape |
-| 4 | Sauvegarde et restauration | Prévu |
-| 5 | Migration vers WildFly / MySQL | Après validation du socle A |
+| Phase | Contenu |
+|---|---|
+| 0 | Conception : architectures, matrice des flux, comptes et droits |
+| 1 | Analyse du zip et des WAR V1 / V2 |
+| 2 | Installation du socle A Tomcat / PostgreSQL |
+| 3 | Mise à jour V1 -> V2 et retour arrière |
+| 4 | Sauvegarde et restauration |
+| 5 | Migration vers WildFly / MySQL |
 
 ## Règles
 

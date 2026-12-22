@@ -1,7 +1,5 @@
 # Phase 2 - Installation du socle A (Tomcat 10.1 / PostgreSQL 16)
 
-Date : 22/12/2026
-
 | VM | Adresse | Rôle |
 |---|---|---|
 | srv1 | 192.168.118.128 | Tomcat 10.1 (application HelpDesk) |

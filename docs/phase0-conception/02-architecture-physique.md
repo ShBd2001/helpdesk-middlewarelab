@@ -37,6 +37,9 @@ Fichier `/etc/hosts` identique sur les 3 VM :
 | srv3 | `hdbackup` (connexion par clé SSH) | reçoit les sauvegardes |
 | toutes | `sarah` (groupe wheel) | administration avec sudo |
 
+Le détail des comptes, des droits sur les fichiers, des accès SSH et des droits SQL est dans
+`07-comptes-et-droits.md`.
+
 ## Services et ports d'écoute
 
 | Service | VM | Écoute sur | Remarque |

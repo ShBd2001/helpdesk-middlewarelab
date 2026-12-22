@@ -1,8 +1,11 @@
 # Schémas
 
-À faire dans draw.io (app.diagrams.net), puis exporter en PNG dans ce dossier :
+Les deux schémas sont faits avec draw.io :
 
-- `architecture-physique.drawio` + `architecture-physique.png`
-- `architecture-logique.drawio` + `architecture-logique.png`
+- `architecture-physique.drawio` : les VM, leurs adresses et les flux réseau ;
+- `architecture-logique.drawio` : les couches de l'application (navigateur, Tomcat, JNDI, PostgreSQL).
 
-On garde le fichier `.drawio` dans Git pour pouvoir modifier le schéma plus tard.
+Pour les ouvrir : app.diagrams.net, puis Fichier > Ouvrir. Pour obtenir une image :
+Fichier > Exporter en > PNG.
+
+Je garde les fichiers `.drawio` dans Git pour pouvoir modifier les schémas plus tard.
